@@ -18,3 +18,6 @@ out
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# CSS files (Tailwind v4 syntax not compatible with Prettier)
+src/index.css
