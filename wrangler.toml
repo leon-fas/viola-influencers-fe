@@ -1,0 +1,11 @@
+name = "viola-influencers-fe"
+compatibility_date = "2025-12-09"
+
+[assets]
+directory = "./dist"
+html_handling = "drop-trailing-slash"
+
+[build]
+command = "pnpm run build"
+cwd = "."
+watch_dir = "src"
