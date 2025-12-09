@@ -11,15 +11,6 @@ const categoryData = [
 	{ name: 'Family', percentage: 11, color: 'bg-viola-mint/70' },
 ]
 
-const locationData = [
-	{ region: 'West Java', percentage: 25 },
-	{ region: 'Jakarta', percentage: 18 },
-	{ region: 'East Java', percentage: 12 },
-	{ region: 'Yogyakarta', percentage: 9 },
-	{ region: 'Central Java', percentage: 9 },
-	{ region: 'Others', percentage: 27 },
-]
-
 const Insights = () => {
 	return (
 		<section
@@ -181,52 +172,16 @@ const Insights = () => {
 
 				{/* Geographic Distribution - Full Width */}
 				<div className="bg-card border-border shadow-card mt-6 rounded-3xl border p-8">
-					<div className="mb-6 flex items-center justify-between">
+					<div className="mb-8 flex items-center justify-between">
 						<h3 className="font-display text-foreground flex items-center gap-3 text-xl font-bold">
 							<MapPin className="text-primary h-5 w-5" />
 							Geographic Distribution
 						</h3>
 					</div>
 
-					<div className="grid items-center gap-8 lg:grid-cols-2">
-						{/* Indonesia Map */}
-						<div className="relative">
-							<IndonesiaMap className="h-auto w-full" />
-						</div>
-
-						{/* Location Stats */}
-						<div className="space-y-4">
-							{locationData.map((location, index) => (
-								<div key={location.region} className="flex items-center gap-4">
-									<span className="text-foreground w-28 text-sm font-medium">
-										{location.region}
-									</span>
-									<div className="bg-muted h-3 flex-1 overflow-hidden rounded-full">
-										<div
-											className="h-full rounded-full transition-all duration-1000"
-											style={{
-												width: `${location.percentage * 3}%`,
-												backgroundColor:
-													index === 0
-														? 'var(--primary)'
-														: index === 1
-															? 'hsl(var(--viola-yellow))'
-															: index === 2
-																? 'hsl(var(--viola-mint))'
-																: index === 3
-																	? 'hsl(var(--viola-coral))'
-																	: index === 4
-																		? 'hsl(var(--viola-purple))'
-																		: 'oklch(from var(--muted-foreground) l c h / 0.4)',
-											}}
-										/>
-									</div>
-									<span className="text-muted-foreground w-10 text-right text-sm">
-										{location.percentage}%
-									</span>
-								</div>
-							))}
-						</div>
+					{/* Indonesia Map - Full Width */}
+					<div className="mx-auto max-w-5xl">
+						<IndonesiaMap className="h-auto w-full" />
 					</div>
 				</div>
 			</div>
