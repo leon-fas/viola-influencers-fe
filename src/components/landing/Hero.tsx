@@ -11,7 +11,7 @@ const Hero = () => {
 	return (
 		<section className="relative flex min-h-screen items-center justify-center overflow-hidden">
 			{/* Soft gradient background */}
-			<div className="bg-gradient-hero absolute inset-0" />
+			<div className="bg-gradient-hero bg-dots absolute inset-0" />
 
 			{/* Decorative elements */}
 			<DecorativeStar className="text-primary animate-spin-slow absolute top-32 left-[15%] h-6 w-6" />
@@ -28,15 +28,24 @@ const Hero = () => {
 				<div className="mx-auto max-w-4xl text-center">
 					{/* Badge */}
 					<div className="bg-card border-border shadow-card animate-slide-up mb-8 inline-flex items-center gap-2 rounded-full border px-5 py-2.5">
-						<span className="bg-primary h-2 w-2 animate-pulse rounded-full" />
+						<img
+							src="/static/icons/icon-tiktok.svg"
+							alt="TikTok Partner Badge"
+							className="size-5 w-auto"
+						/>
 						<span className="text-foreground text-sm font-medium">
 							Official TikTok Partner
 						</span>
 					</div>
 
 					{/* Headline */}
-					<h1 className="font-display animate-slide-up mb-6 text-4xl leading-[1.1] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-						<span className="text-foreground">Creator Powered</span>
+					<h1 className="animate-slide-up mb-6 font-serif text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+						<span className="text-foreground">
+							Creator{' '}
+							<span className="from-viola-purple to-viola-coral bg-linear-to-r bg-clip-text font-sans font-black tracking-tighter text-transparent">
+								Powered
+							</span>
+						</span>
 						<br />
 						<span className="relative inline-block">
 							<span className="text-gradient">Marketing</span>
@@ -53,13 +62,35 @@ const Hero = () => {
 								/>
 							</svg>
 						</span>
-						<span className="text-foreground"> for The</span>
+						<span className="text-foreground"> for</span>
 						<br />
-						<span className="text-foreground">Social Commerce Era</span>
+						<span className="text-foreground">Social Commerce</span>
+						{/* Creator{' '}
+						<span className="from-viola-purple to-viola-coral bg-linear-to-r bg-clip-text font-sans font-black tracking-tighter text-transparent">
+							Powered
+						</span>{' '}
+						<br />
+						<span className="relative inline-block">
+							Marketing
+							<svg
+								className="text-pop-green/50 absolute -bottom-1 left-0 h-3 w-full"
+								viewBox="0 0 100 10"
+								preserveAspectRatio="none"
+							>
+								<path
+									d="M0 5 Q 50 10 100 5"
+									stroke="currentColor"
+									strokeWidth="8"
+									fill="none"
+								/>
+							</svg>
+						</span>{' '}
+						for Social Commerce */}
 					</h1>
 
 					{/* Subheadline */}
 					<p className="text-muted-foreground animate-slide-up-delayed mx-auto mb-10 max-w-2xl text-lg md:text-xl">
+						{/* nanti bikin jadi changing text */}
 						Effortlessly connect, manage, and succeed with impactful campaigns.
 						We bridge the gap between brands and{' '}
 						<span className="text-foreground font-semibold">

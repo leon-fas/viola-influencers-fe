@@ -5,6 +5,7 @@ import {
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
 import { Button } from '@/components/ui/button'
+import { SectionBadge } from '@/components/ui/section-badge'
 
 const Contact = () => {
 	const [formData, setFormData] = useState({
@@ -36,10 +37,7 @@ const Contact = () => {
 				<div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-2 lg:gap-12">
 					{/* Left Content */}
 					<div className="text-background">
-						<span className="bg-primary text-primary-foreground mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-							<span className="bg-primary-foreground h-1.5 w-1.5 rounded-full" />
-							Get In Touch
-						</span>
+						<SectionBadge variant="primary">Get In Touch</SectionBadge>
 						<h2 className="font-display mb-6 text-3xl font-bold md:text-4xl lg:text-5xl">
 							Let's Discuss Your Next Big Move!
 						</h2>

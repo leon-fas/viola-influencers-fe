@@ -3,6 +3,7 @@ import {
 	DecorativeSparkle,
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
+import { SectionBadge } from '@/components/ui/section-badge'
 
 const services = [
 	{
@@ -18,8 +19,7 @@ const services = [
 			'Campaign Giveaway',
 			'Activation Store Visit',
 		],
-		iconBg: 'bg-viola-coral',
-		iconColor: 'text-foreground',
+		iconBg: 'bg-gradient-to-br from-pink-400 to-red-400 shadow-pink-200',
 	},
 	{
 		icon: Video,
@@ -33,8 +33,7 @@ const services = [
 			'End-to-end Live Management',
 			'24/7 Capabilities',
 		],
-		iconBg: 'bg-viola-yellow',
-		iconColor: 'text-foreground',
+		iconBg: 'bg-gradient-to-br from-blue-400 to-blue-500 shadow-blue-200',
 	},
 	{
 		icon: Users,
@@ -46,8 +45,7 @@ const services = [
 			'Cross-Platform Reach',
 			'Community Building',
 		],
-		iconBg: 'bg-viola-purple',
-		iconColor: 'text-foreground',
+		iconBg: 'bg-gradient-to-br from-yellow-400 to-orange-400 shadow-orange-200',
 	},
 ]
 
@@ -55,7 +53,7 @@ const Services = () => {
 	return (
 		<section
 			id="services"
-			className="bg-background relative overflow-hidden py-24"
+			className="bg-background relative overflow-hidden py-32"
 		>
 			{/* Decorative elements */}
 			<DecorativeStar className="text-primary animate-spin-slow absolute top-24 left-[8%] h-5 w-5" />
@@ -65,48 +63,51 @@ const Services = () => {
 			<div className="bg-viola-mint-soft absolute top-0 right-0 h-96 w-96 rounded-full opacity-30 blur-3xl" />
 			<div className="bg-viola-yellow-soft absolute bottom-0 left-0 h-96 w-96 rounded-full opacity-30 blur-3xl" />
 
-			<div className="relative container mx-auto">
-				<div className="mx-auto mb-16 max-w-3xl text-center">
-					<span className="bg-primary/10 text-primary mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold tracking-wider uppercase">
-						What We Do
-					</span>
-					<h2 className="font-display text-foreground mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
+			<div className="relative container mx-auto px-6">
+				<div className="mx-auto mb-20 max-w-3xl text-center">
+					<SectionBadge variant="primary">What We Do</SectionBadge>
+					<h2 className="font-display text-foreground mb-6 text-3xl font-bold md:text-4xl lg:text-5xl">
 						Grow with our <span className="text-primary italic">Services</span>
 					</h2>
-					<p className="text-muted-foreground text-lg">
+					<p className="text-muted-foreground text-lg leading-relaxed font-light">
 						Comprehensive solutions designed to amplify your brand voice through
 						the power of creators.
 					</p>
 				</div>
 
-				<div className="grid gap-6 md:grid-cols-3">
-					{services.map((service, index) => (
+				<div className="grid gap-8 lg:grid-cols-3">
+					{services.map((service) => (
 						<div
 							key={service.title}
-							className="group bg-card border-border/50 shadow-card hover:shadow-soft rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1"
-							style={{ animationDelay: `${index * 0.1}s` }}
+							className="bg-card group border-border/50 rounded-[2rem] border p-10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)]"
 						>
 							{/* Icon */}
 							<div
-								className={`h-14 w-14 rounded-2xl ${service.iconBg} mb-6 flex items-center justify-center transition-transform duration-300 group-hover:scale-110`}
+								className={`mb-8 flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-110 ${service.iconBg}`}
 							>
-								<service.icon className={`h-6 w-6 ${service.iconColor}`} />
+								<service.icon className="h-6 w-6 text-white" />
 							</div>
 
 							{/* Title & Description */}
-							<h3 className="font-display text-foreground mb-3 text-xl font-bold">
+							<h3 className="font-display text-foreground mb-4 text-2xl font-bold">
 								{service.title}
 							</h3>
-							<p className="text-muted-foreground mb-6 text-sm leading-relaxed">
+							<p className="text-muted-foreground mb-8 leading-relaxed font-light">
 								{service.description}
 							</p>
 
 							{/* Features */}
-							<ul className="space-y-3">
-								{service.features.map((feature) => (
-									<li key={feature} className="flex items-start gap-3">
-										<Check className="text-primary mt-0.5 h-4 w-4 flex-shrink-0" />
-										<span className="text-muted-foreground text-sm">
+							<ul className="space-y-4">
+								{service.features.map((feature, i) => (
+									<li
+										key={feature}
+										className="flex items-start gap-3 transition-transform duration-300 group-hover:translate-x-1"
+										style={{ transitionDelay: `${i * 50}ms` }}
+									>
+										<div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-green-50">
+											<Check className="h-2.5 w-2.5 text-green-600" />
+										</div>
+										<span className="text-muted-foreground text-sm font-medium">
 											{feature}
 										</span>
 									</li>

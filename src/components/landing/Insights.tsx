@@ -1,5 +1,6 @@
 import { MapPin, TrendingUp, Users } from 'lucide-react'
 import { DecorativeStar } from '@/components/decorations/DecorativeElements'
+import { SectionBadge } from '@/components/ui/section-badge'
 import IndonesiaMap from './IndonesiaMap'
 
 const categoryData = [
@@ -29,10 +30,9 @@ const Insights = () => {
 
 			<div className="relative container mx-auto">
 				<div className="mx-auto mb-16 max-w-3xl text-center">
-					<span className="bg-viola-yellow text-foreground mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
-						<TrendingUp className="h-4 w-4" />
-						DATA DRIVEN INSIGHTS
-					</span>
+					<SectionBadge variant="yellow-solid">
+						Data Driven Insights
+					</SectionBadge>
 					<h2 className="font-display text-foreground mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
 						Connecting you with{' '}
 						<span className="text-primary italic">Real People</span>
@@ -208,7 +208,7 @@ const Insights = () => {
 												width: `${location.percentage * 3}%`,
 												backgroundColor:
 													index === 0
-														? 'hsl(var(--primary))'
+														? 'var(--primary)'
 														: index === 1
 															? 'hsl(var(--viola-yellow))'
 															: index === 2
@@ -217,7 +217,7 @@ const Insights = () => {
 																	? 'hsl(var(--viola-coral))'
 																	: index === 4
 																		? 'hsl(var(--viola-purple))'
-																		: 'hsl(var(--muted-foreground) / 0.4)',
+																		: 'oklch(from var(--muted-foreground) l c h / 0.4)',
 											}}
 										/>
 									</div>

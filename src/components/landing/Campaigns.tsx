@@ -2,6 +2,7 @@ import {
 	DecorativeSparkle,
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
+import { SectionBadge } from '@/components/ui/section-badge'
 
 const campaignSlides = [
 	{
@@ -51,10 +52,7 @@ const Campaigns = () => {
 				{/* Header */}
 				<div className="mx-auto flex max-w-7xl flex-col gap-6 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
 					<div>
-						<span className="bg-viola-yellow-soft text-foreground mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-							<span className="bg-viola-yellow h-1.5 w-1.5 rounded-full" />
-							Our Work
-						</span>
+						<SectionBadge variant="yellow">Our Work</SectionBadge>
 						<h2 className="font-display text-foreground text-3xl font-bold md:text-4xl lg:text-5xl">
 							See Our <span className="text-primary">Campaigns</span> in Action
 						</h2>

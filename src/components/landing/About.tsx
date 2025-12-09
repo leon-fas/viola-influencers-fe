@@ -11,6 +11,7 @@ import {
 	DecorativeSparkle,
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
+import { SectionBadge } from '@/components/ui/section-badge'
 
 const stats = [
 	{
@@ -19,7 +20,7 @@ const stats = [
 		suffix: '+',
 		label: 'Creators',
 		subtext: 'Nano to Mega',
-		color: 'bg-primary text-primary-foreground',
+		iconBg: 'bg-gradient-to-br from-purple-500 to-indigo-600 shadow-purple-200',
 	},
 	{
 		icon: Eye,
@@ -27,7 +28,7 @@ const stats = [
 		suffix: 'M+',
 		label: 'Total Reach',
 		subtext: 'Monthly impressions',
-		color: 'bg-viola-yellow-soft',
+		iconBg: 'bg-gradient-to-br from-amber-400 to-orange-500 shadow-orange-200',
 	},
 	{
 		icon: MousePointerClick,
@@ -35,7 +36,7 @@ const stats = [
 		suffix: 'M+',
 		label: 'Product Clicks',
 		subtext: 'Conversion driven',
-		color: 'bg-viola-mint-soft',
+		iconBg: 'bg-gradient-to-br from-emerald-400 to-teal-500 shadow-emerald-200',
 	},
 	{
 		icon: Zap,
@@ -43,7 +44,7 @@ const stats = [
 		suffix: '+',
 		label: 'Campaigns',
 		subtext: 'Successfully completed',
-		color: 'bg-viola-coral-soft',
+		iconBg: 'bg-gradient-to-br from-pink-400 to-rose-500 shadow-pink-200',
 	},
 	{
 		icon: Database,
@@ -51,7 +52,7 @@ const stats = [
 		suffix: 'B+',
 		label: 'Data Points',
 		subtext: 'Available insights',
-		color: 'bg-viola-purple-soft',
+		iconBg: 'bg-gradient-to-br from-violet-400 to-purple-500 shadow-violet-200',
 	},
 	{
 		icon: Clock,
@@ -59,7 +60,7 @@ const stats = [
 		suffix: '/7',
 		label: 'Live Commerce',
 		subtext: 'Always on',
-		color: 'bg-card',
+		iconBg: 'bg-gradient-to-br from-sky-400 to-blue-500 shadow-sky-200',
 	},
 ]
 
@@ -136,10 +137,7 @@ const About = () => {
 
 			<div className="relative container mx-auto">
 				<div className="mx-auto mb-16 max-w-3xl text-center">
-					<span className="bg-viola-lime-soft text-foreground mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-						<span className="bg-primary h-1.5 w-1.5 rounded-full" />
-						Who We Are
-					</span>
+					<SectionBadge variant="lime">Who We Are</SectionBadge>
 					<h2 className="font-display text-foreground mb-6 text-3xl font-bold md:text-4xl lg:text-5xl">
 						Seamless Market Penetration
 					</h2>
@@ -155,25 +153,23 @@ const About = () => {
 					{stats.map((stat, index) => (
 						<div
 							key={stat.label}
-							className={`group relative rounded-3xl p-6 md:p-8 ${stat.color} border-border/50 shadow-card hover:shadow-soft border transition-all duration-300 hover:-translate-y-1`}
+							className="bg-card group border-border/50 relative rounded-3xl border p-6 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] md:p-8"
 							style={{ animationDelay: `${index * 0.1}s` }}
 						>
 							<div className="relative">
 								<div
-									className={`h-12 w-12 rounded-2xl ${stat.color === 'bg-primary text-primary-foreground' ? 'bg-primary-foreground/20' : 'bg-foreground/5'} mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-110`}
+									className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-110 ${stat.iconBg}`}
 								>
-									<stat.icon
-										className={`h-6 w-6 ${stat.color === 'bg-primary text-primary-foreground' ? 'text-primary-foreground' : 'text-foreground'}`}
-									/>
+									<stat.icon className="h-6 w-6 text-white" />
 								</div>
 
 								<AnimatedCounter end={stat.value} suffix={stat.suffix} />
 
 								<div className="mt-2">
-									<div className="font-semibold">{stat.label}</div>
-									<div
-										className={`text-sm ${stat.color === 'bg-primary text-primary-foreground' ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}
-									>
+									<div className="text-foreground font-semibold">
+										{stat.label}
+									</div>
+									<div className="text-muted-foreground text-sm">
 										{stat.subtext}
 									</div>
 								</div>
@@ -185,22 +181,18 @@ const About = () => {
 				{/* Partner Badges */}
 				<div className="flex flex-wrap justify-center gap-4">
 					<div className="bg-card border-border shadow-card flex items-center gap-3 rounded-full border px-5 py-3">
-						<div className="bg-foreground flex h-8 w-8 items-center justify-center rounded-full">
-							<span className="text-background text-xs font-bold">TT</span>
-						</div>
-						<span className="text-foreground font-medium">
-							TikTok Shop Partner
-						</span>
+						<img
+							src="/static/images/badge-tiktok-shop.svg"
+							alt="TikTok Shop Partner"
+							className="h-10"
+						/>
 					</div>
 					<div className="bg-card border-border shadow-card flex items-center gap-3 rounded-full border px-5 py-3">
-						<div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full">
-							<span className="text-primary-foreground text-xs font-bold">
-								TT
-							</span>
-						</div>
-						<span className="text-foreground font-medium">
-							TikTok Marketing Partner
-						</span>
+						<img
+							src="/static/images/badge-tiktok-marketing.svg"
+							alt="TikTok Marketing Partner"
+							className="h-10"
+						/>
 					</div>
 				</div>
 			</div>

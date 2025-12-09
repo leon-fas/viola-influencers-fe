@@ -3,6 +3,7 @@ import {
 	DecorativeSparkle,
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
+import { SectionBadge } from '@/components/ui/section-badge'
 
 const caseStudies = [
 	{
@@ -55,10 +56,7 @@ const CaseStudies = () => {
 
 			<div className="relative container mx-auto">
 				<div className="mx-auto mb-16 max-w-3xl text-center">
-					<span className="bg-viola-coral-soft text-foreground mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-						<span className="bg-viola-coral h-1.5 w-1.5 rounded-full" />
-						Success Stories
-					</span>
+					<SectionBadge variant="coral">Success Stories</SectionBadge>
 					<h2 className="font-display text-foreground mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
 						What Say Our Customers
 					</h2>
