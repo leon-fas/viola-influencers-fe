@@ -20,8 +20,8 @@ const Hero = () => {
 			<DecorativeArrow className="text-foreground/20 animate-wiggle absolute top-1/3 right-[8%] h-16 w-16" />
 
 			{/* Soft blob shapes */}
-			<div className="bg-viola-yellow-soft absolute top-1/4 -left-20 h-80 w-80 rounded-full opacity-60 blur-3xl" />
-			<div className="bg-viola-yellow-soft absolute -right-20 bottom-1/4 h-80 w-80 rounded-full opacity-60 blur-3xl" />
+			<div className="bg-viola-purple-soft absolute top-1/4 -left-20 h-80 w-80 rounded-full opacity-60 blur-3xl" />
+			<div className="bg-viola-purple-soft absolute -right-20 bottom-1/4 h-80 w-80 rounded-full opacity-60 blur-3xl" />
 			<div className="bg-viola-purple-soft absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-3xl" />
 
 			<div className="relative z-10 container pt-24 pb-16">
