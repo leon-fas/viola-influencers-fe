@@ -12,24 +12,25 @@
 	--radius-xl: calc(var(--radius) + 4px);
 
 	/* Semantic colors - defined directly for Tailwind auto-generation */
-	--color-background: oklch(98.15% 0.0067 97.35);
-	--color-foreground: oklch(0.25 0.02 260);
+	--color-background: oklch(0.976 0.011 86.5);
+	--color-foreground: oklch(0.221 0.087 274.6);
 	--color-card: oklch(1 0 0);
-	--color-card-foreground: oklch(0.25 0.02 260);
+	--color-card-foreground: oklch(0.221 0.087 274.6);
 	--color-popover: oklch(1 0 0);
-	--color-popover-foreground: oklch(0.25 0.02 260);
-	--color-primary: oklch(0.82 0.17 128);
-	--color-primary-foreground: oklch(0.25 0.02 260);
-	--color-secondary: oklch(0.93 0.08 95);
-	--color-secondary-foreground: oklch(0.25 0.02 260);
-	--color-muted: oklch(0.94 0.01 85);
-	--color-muted-foreground: oklch(0.56 0.01 260);
-	--color-accent: oklch(0.88 0.05 180);
-	--color-accent-foreground: oklch(0.25 0.02 260);
-	--color-destructive: oklch(0.577 0.245 27.325);
-	--color-border: oklch(0.9 0.008 85);
-	--color-input: oklch(0.9 0.008 85);
-	--color-ring: oklch(0.82 0.17 128);
+	--color-popover-foreground: oklch(0.221 0.087 274.6);
+	--color-primary: oklch(0.438 0.152 283.3);
+	--color-primary-foreground: oklch(1 0 0);
+	--color-secondary: oklch(0.971 0.013 283.3);
+	--color-secondary-foreground: oklch(0.221 0.087 274.6);
+	--color-muted: oklch(0.953 0.016 283.3);
+	--color-muted-foreground: oklch(0.467 0.07 274.6);
+	--color-accent: oklch(0.525 0.187 165.2);
+	--color-accent-foreground: oklch(1 0 0);
+	--color-destructive: oklch(0.622 0.205 12.4);
+	--color-destructive-foreground: oklch(1 0 0);
+	--color-border: oklch(0.891 0.021 283.3);
+	--color-input: oklch(0.891 0.021 283.3);
+	--color-ring: oklch(0.438 0.152 283.3);
 	--color-chart-1: oklch(0.646 0.222 41.116);
 	--color-chart-2: oklch(0.6 0.118 184.704);
 	--color-chart-3: oklch(0.398 0.07 227.392);
@@ -50,18 +51,18 @@
 	--font-family-serif: 'Playfair Display', serif;
 
 	/* Viola color utilities - Tailwind v4 will auto-generate bg-*, text-*, border-*, etc. */
-	--color-viola-lime: hsl(75 85% 45%);
-	--color-viola-lime-soft: hsl(75 70% 85%);
-	--color-viola-yellow: hsl(48 100% 70%);
-	--color-viola-yellow-soft: hsl(48 100% 92%);
-	--color-viola-mint: hsl(165 60% 75%);
-	--color-viola-mint-soft: hsl(165 60% 92%);
-	--color-viola-coral: hsl(16 90% 65%);
-	--color-viola-coral-soft: hsl(16 80% 92%);
-	--color-viola-cream: hsl(45 40% 97%);
-	--color-viola-dark: hsl(220 20% 10%);
-	--color-viola-purple: hsl(280 70% 65%);
-	--color-viola-purple-soft: hsl(280 60% 92%);
+	--color-viola-lime: hsl(81 89% 80%);
+	--color-viola-lime-soft: hsl(81 80% 92%);
+	--color-viola-yellow: hsl(43 96% 56%);
+	--color-viola-yellow-soft: hsl(43 90% 92%);
+	--color-viola-mint: hsl(160 64% 52%);
+	--color-viola-mint-soft: hsl(160 60% 90%);
+	--color-viola-coral: hsl(351 95% 72%);
+	--color-viola-coral-soft: hsl(351 80% 92%);
+	--color-viola-cream: hsl(48 100% 96%);
+	--color-viola-dark: hsl(263 48% 21%);
+	--color-viola-purple: hsl(263 32% 44%);
+	--color-viola-purple-soft: hsl(270 100% 95%);
 }
 
 :root {
@@ -69,40 +70,40 @@
 
 	/* Legacy semantic color variables (for inline styles, gradients, etc.) */
 	/* Tailwind utilities are auto-generated from @theme inline definitions above */
-	--background: oklch(98.15% 0.0067 97.35);
-	--foreground: oklch(0.25 0.02 260);
+	--background: oklch(0.976 0.011 86.5);
+	--foreground: oklch(0.221 0.087 274.6);
 	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.25 0.02 260);
+	--card-foreground: oklch(0.221 0.087 274.6);
 	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.25 0.02 260);
-	--primary: oklch(0.82 0.17 128);
-	--primary-foreground: oklch(0.25 0.02 260);
-	--primary-glow: oklch(0.85 0.18 128);
-	--secondary: oklch(0.93 0.08 95);
-	--secondary-foreground: oklch(0.25 0.02 260);
-	--muted: oklch(0.94 0.01 85);
-	--muted-foreground: oklch(0.56 0.01 260);
-	--accent: oklch(0.88 0.05 180);
-	--accent-foreground: oklch(0.25 0.02 260);
-	--destructive: oklch(0.577 0.245 27.325);
+	--popover-foreground: oklch(0.221 0.087 274.6);
+	--primary: oklch(0.438 0.152 283.3);
+	--primary-foreground: oklch(1 0 0);
+	--primary-glow: oklch(0.976 0.011 283.3);
+	--secondary: oklch(0.971 0.013 283.3);
+	--secondary-foreground: oklch(0.221 0.087 274.6);
+	--muted: oklch(0.953 0.016 283.3);
+	--muted-foreground: oklch(0.467 0.07 274.6);
+	--accent: oklch(0.525 0.187 165.2);
+	--accent-foreground: oklch(1 0 0);
+	--destructive: oklch(0.622 0.205 12.4);
 	--destructive-foreground: oklch(1 0 0);
-	--border: oklch(0.9 0.008 85);
-	--input: oklch(0.9 0.008 85);
-	--ring: oklch(0.82 0.17 128);
+	--border: oklch(0.891 0.021 283.3);
+	--input: oklch(0.891 0.021 283.3);
+	--ring: oklch(0.438 0.152 283.3);
 
 	/* Legacy viola variables (for hsl() usage in inline styles and SVGs) */
-	--viola-lime: 75 85% 45%;
-	--viola-lime-soft: 75 70% 85%;
-	--viola-yellow: 48 100% 70%;
-	--viola-yellow-soft: 48 100% 92%;
-	--viola-mint: 165 60% 75%;
-	--viola-mint-soft: 165 60% 92%;
-	--viola-coral: 16 90% 65%;
-	--viola-coral-soft: 16 80% 92%;
-	--viola-cream: 45 40% 97%;
-	--viola-dark: 220 20% 10%;
-	--viola-purple-soft: 280 60% 92%;
-	--viola-purple: 280 70% 65%;
+	--viola-lime: 81 89% 80%;
+	--viola-lime-soft: 81 80% 92%;
+	--viola-yellow: 43 96% 56%;
+	--viola-yellow-soft: 43 90% 92%;
+	--viola-mint: 160 64% 52%;
+	--viola-mint-soft: 160 60% 90%;
+	--viola-coral: 351 95% 72%;
+	--viola-coral-soft: 351 80% 92%;
+	--viola-cream: 48 100% 96%;
+	--viola-dark: 263 48% 21%;
+	--viola-purple: 263 32% 44%;
+	--viola-purple-soft: 270 100% 95%;
 
 	/* Chart colors */
 	--chart-1: oklch(0.646 0.222 41.116);
@@ -122,58 +123,58 @@
 	--sidebar-ring: oklch(0.708 0 0);
 
 	/* Soft Gradients */
-	--gradient-primary: linear-gradient(135deg, hsl(75 85% 45%) 0%, hsl(90 80% 50%) 100%);
-	--gradient-hero: linear-gradient(180deg, hsl(48 100% 95%) 0%, hsl(45 40% 97%) 100%);
-	--gradient-soft: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(45 40% 97%) 100%);
-	--gradient-accent: linear-gradient(135deg, hsl(165 60% 85%) 0%, hsl(180 50% 90%) 100%);
-	--gradient-warm: linear-gradient(135deg, hsl(48 100% 90%) 0%, hsl(45 40% 97%) 100%);
+	--gradient-primary: linear-gradient(135deg, hsl(263 32% 44%) 0%, hsl(280 40% 55%) 100%);
+	--gradient-hero: linear-gradient(180deg, hsl(270 100% 98%) 0%, hsl(48 100% 96%) 100%);
+	--gradient-soft: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(48 100% 96%) 100%);
+	--gradient-accent: linear-gradient(135deg, hsl(160 64% 52%) 0%, hsl(170 50% 60%) 100%);
+	--gradient-warm: linear-gradient(135deg, hsl(270 100% 95%) 0%, hsl(48 100% 96%) 100%);
 
 	/* Soft Shadows */
-	--shadow-sm: 0 2px 8px -2px hsl(220 20% 10% / 0.06);
-	--shadow-md: 0 8px 24px -8px hsl(220 20% 10% / 0.08);
-	--shadow-lg: 0 16px 48px -12px hsl(220 20% 10% / 0.1);
-	--shadow-soft: 0 4px 20px -4px hsl(220 20% 10% / 0.06);
-	--shadow-card: 0 2px 16px -2px hsl(220 20% 10% / 0.05);
-	--shadow-pop: 0 8px 30px -6px hsl(75 85% 45% / 0.2);
+	--shadow-sm: 0 2px 8px -2px hsl(263 48% 21% / 0.06);
+	--shadow-md: 0 8px 24px -8px hsl(263 48% 21% / 0.08);
+	--shadow-lg: 0 16px 48px -12px hsl(263 48% 21% / 0.1);
+	--shadow-soft: 0 4px 20px -4px hsl(263 48% 21% / 0.06);
+	--shadow-card: 0 2px 16px -2px hsl(263 48% 21% / 0.05);
+	--shadow-pop: 0 8px 30px -6px hsl(263 32% 44% / 0.25);
 }
 
 .dark {
-	--background: oklch(0.2 0.02 260);
-	--foreground: oklch(98.15% 0.0067 97.35);
+	--background: oklch(0.101 0.011 274.6);
+	--foreground: oklch(0.976 0.011 86.5);
 
-	--card: oklch(0.25 0.02 260);
-	--card-foreground: oklch(98.15% 0.0067 97.35);
+	--card: oklch(0.161 0.015 274.6);
+	--card-foreground: oklch(0.976 0.011 86.5);
 
-	--popover: oklch(0.25 0.02 260);
-	--popover-foreground: oklch(98.15% 0.0067 97.35);
+	--popover: oklch(0.161 0.015 274.6);
+	--popover-foreground: oklch(0.976 0.011 86.5);
 
-	--primary: oklch(0.85 0.18 128);
-	--primary-foreground: oklch(0.25 0.02 260);
+	--primary: oklch(0.54 0.137 283.3);
+	--primary-foreground: oklch(1 0 0);
 
-	--secondary: oklch(0.3 0.015 260);
-	--secondary-foreground: oklch(98.15% 0.0067 97.35);
+	--secondary: oklch(0.176 0.012 274.6);
+	--secondary-foreground: oklch(0.976 0.011 86.5);
 
-	--muted: oklch(0.3 0.015 260);
-	--muted-foreground: oklch(0.65 0.01 260);
+	--muted: oklch(0.151 0.01 274.6);
+	--muted-foreground: oklch(0.553 0.042 274.6);
 
-	--accent: oklch(0.35 0.05 180);
-	--accent-foreground: oklch(98.15% 0.0067 97.35);
+	--accent: oklch(0.383 0.117 165.2);
+	--accent-foreground: oklch(0.976 0.011 86.5);
 
-	--destructive: oklch(0.704 0.191 22.216);
-	--destructive-foreground: oklch(98.15% 0.0067 97.35);
+	--destructive: oklch(0.553 0.151 12.4);
+	--destructive-foreground: oklch(0.976 0.011 86.5);
 
-	--border: oklch(0.32 0.015 260);
-	--input: oklch(0.32 0.015 260);
-	--ring: oklch(0.85 0.18 128);
+	--border: oklch(0.208 0.014 274.6);
+	--input: oklch(0.208 0.014 274.6);
+	--ring: oklch(0.54 0.137 283.3);
 
-	--sidebar: oklch(0.25 0.02 260);
-	--sidebar-foreground: oklch(98.15% 0.0067 97.35);
-	--sidebar-primary: oklch(0.85 0.18 128);
-	--sidebar-primary-foreground: oklch(0.25 0.02 260);
-	--sidebar-accent: oklch(0.3 0.015 260);
-	--sidebar-accent-foreground: oklch(98.15% 0.0067 97.35);
-	--sidebar-border: oklch(0.32 0.015 260);
-	--sidebar-ring: oklch(0.85 0.18 128);
+	--sidebar: oklch(0.101 0.011 274.6);
+	--sidebar-foreground: oklch(0.976 0.011 86.5);
+	--sidebar-primary: oklch(0.54 0.137 283.3);
+	--sidebar-primary-foreground: oklch(1 0 0);
+	--sidebar-accent: oklch(0.176 0.012 274.6);
+	--sidebar-accent-foreground: oklch(0.976 0.011 86.5);
+	--sidebar-border: oklch(0.208 0.014 274.6);
+	--sidebar-ring: oklch(0.54 0.137 283.3);
 }
 
 @layer base {

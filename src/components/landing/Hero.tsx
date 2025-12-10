@@ -42,7 +42,7 @@ const Hero = () => {
 					<h1 className="animate-slide-up mb-6 font-serif text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
 						<span className="text-foreground">
 							Creator{' '}
-							<span className="from-viola-purple to-viola-coral bg-linear-to-r bg-clip-text font-sans font-black tracking-tighter text-transparent">
+							<span className="from-viola-coral to-viola-yellow bg-linear-to-r bg-clip-text font-sans font-black tracking-tighter text-transparent">
 								Powered
 							</span>
 						</span>
@@ -56,7 +56,7 @@ const Hero = () => {
 							>
 								<path
 									d="M2 8C50 2 150 2 198 8"
-									stroke="hsl(var(--viola-lime))"
+									stroke="hsl(var(--viola-purple))"
 									strokeWidth="4"
 									strokeLinecap="round"
 								/>
