@@ -15,18 +15,13 @@ const Footer = () => {
 				<div className="flex flex-col items-center justify-between gap-8 md:flex-row">
 					{/* Brand */}
 					<div className="flex flex-col items-center gap-4 md:items-start">
-						<div className="flex items-center gap-2">
-							<div className="bg-primary flex h-10 w-10 items-center justify-center rounded-xl">
-								<span className="font-display text-primary-foreground text-lg font-bold">
-									V
-								</span>
-							</div>
-							<span className="font-display text-foreground text-xl font-bold">
-								Viola
-							</span>
-						</div>
+						<img
+							src="/static/images/viola-logo-primary.svg"
+							alt="viola logo"
+							className="h-20 w-auto"
+						/>
 						<p className="text-muted-foreground max-w-sm text-center text-sm md:text-left">
-							Creator-powered marketing for the social commerce era.
+							Creator-powered marketing for social commerce.
 						</p>
 					</div>
 
@@ -50,13 +45,15 @@ const Footer = () => {
 					<p className="text-muted-foreground text-sm">
 						© {currentYear} Viola Influencers. All rights reserved.
 					</p>
-					<div className="flex items-center gap-2">
-						<span className="text-muted-foreground text-sm">
-							Official Partner of
+					<div className="bg-card border-border shadow-card animate-slide-up mb-8 inline-flex items-center gap-2 rounded-full border px-5 py-2.5">
+						<img
+							src="/static/icons/icon-tiktok.svg"
+							alt="TikTok Partner Badge"
+							className="size-5 w-auto"
+						/>
+						<span className="text-foreground text-sm font-medium">
+							Official TikTok Partner
 						</span>
-						<div className="bg-foreground text-background flex items-center gap-2 rounded-full px-3 py-1.5">
-							<span className="text-xs font-semibold">TikTok</span>
-						</div>
 					</div>
 				</div>
 			</div>

@@ -31,14 +31,11 @@ const Navbar = () => {
 		>
 			<div className="container mx-auto flex items-center justify-between">
 				<a href="#" className="flex items-center gap-2">
-					<div className="bg-primary flex h-10 w-10 items-center justify-center rounded-xl">
-						<span className="font-display text-primary-foreground text-lg font-bold">
-							V
-						</span>
-					</div>
-					<span className="font-display text-foreground text-xl font-bold">
-						Viola
-					</span>
+					<img
+						src="/static/images/viola-logo-primary.svg"
+						alt="viola logo"
+						className="h-20 w-auto"
+					/>
 				</a>
 
 				{/* Desktop Navigation */}
