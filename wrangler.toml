@@ -6,6 +6,6 @@ directory = "./dist"
 html_handling = "drop-trailing-slash"
 
 [build]
-command = "pnpm run build"
+command = "pnpm run build && cp -r functions dist/"
 cwd = "."
 watch_dir = "src"
