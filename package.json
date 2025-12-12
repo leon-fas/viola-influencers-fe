@@ -8,7 +8,7 @@
 		"build": "tsc -b && vite build",
 		"lint": "eslint .",
 		"preview": "vite preview",
-		"preview:functions": "pnpm build && wrangler pages dev dist --compatibility-date=2024-01-01",
+		"preview:functions": "pnpm build && wrangler pages dev",
 		"format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
 		"format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
 		"prepare": "husky"
