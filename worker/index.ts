@@ -2,71 +2,66 @@ import { Resend } from 'resend'
 import type {
 	ContactApiRequest,
 	ContactApiResponse,
-} from '../../src/types/contact'
+} from '../src/types/contact'
 
-interface Env {
-	RESEND_API_KEY: string
-	SEND_TO_EMAIL: string
+const corsHeaders = {
+	'Access-Control-Allow-Origin': '*',
+	'Access-Control-Allow-Methods': 'POST, OPTIONS',
+	'Access-Control-Allow-Headers': 'Content-Type',
 }
 
-interface CloudflareContext {
-	request: Request
-	env: Env
-	params: Record<string, string>
-	waitUntil: (promise: Promise<unknown>) => void
-	next: () => Promise<Response>
+function jsonResponse(data: object, status = 200): Response {
+	return new Response(JSON.stringify(data), {
+		status,
+		headers: {
+			'Content-Type': 'application/json',
+			...corsHeaders,
+		},
+	})
 }
 
-export const onRequestPost = async (
-	context: CloudflareContext
-): Promise<Response> => {
+function handleOptions(): Response {
+	return new Response(null, {
+		status: 204,
+		headers: corsHeaders,
+	})
+}
+
+async function handleContact(request: Request, env: Env): Promise<Response> {
 	try {
-		// Parse request body
-		const body = (await context.request.json()) as ContactApiRequest
+		const body = (await request.json()) as ContactApiRequest
 
 		// Validate required fields
 		if (!body.name || !body.email || !body.message) {
-			return new Response(
-				JSON.stringify({
+			return jsonResponse(
+				{
 					success: false,
 					message:
 						'Missing required fields: name, email, and message are required',
-				}),
-				{
-					status: 400,
-					headers: {
-						'Content-Type': 'application/json',
-						'Access-Control-Allow-Origin': '*',
-					},
-				}
+				},
+				400
 			)
 		}
 
 		// Validate email format
 		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 		if (!emailRegex.test(body.email)) {
-			return new Response(
-				JSON.stringify({
+			return jsonResponse(
+				{
 					success: false,
 					message: 'Invalid email address format',
-				}),
-				{
-					status: 400,
-					headers: {
-						'Content-Type': 'application/json',
-						'Access-Control-Allow-Origin': '*',
-					},
-				}
+				},
+				400
 			)
 		}
 
-		// Initialize Resend with API key from environment
-		const resend = new Resend(context.env.RESEND_API_KEY)
+		// Initialize Resend
+		const resend = new Resend(env.RESEND_API_KEY)
 
 		// Send email
 		const { data, error } = await resend.emails.send({
 			from: 'Viola Influencers <onboarding@resend.dev>',
-			to: context.env.SEND_TO_EMAIL,
+			to: env.SEND_TO_EMAIL,
 			replyTo: body.email,
 			subject: `New Contact: ${body.name}`,
 			html: `
@@ -93,17 +88,6 @@ export const onRequestPost = async (
 								background: #6B46C1;
 								padding: 32px 24px;
 								text-align: center;
-							}
-							.logo {
-								width: 48px;
-								height: 48px;
-								margin: 0 auto 16px;
-								background: white;
-								border-radius: 12px;
-								display: flex;
-								align-items: center;
-								justify-content: center;
-								font-size: 24px;
 							}
 							.header h1 {
 								margin: 0;
@@ -184,7 +168,7 @@ export const onRequestPost = async (
 								</div>
 							</div>
 							<div class="footer">
-								Viola Influencers • Creator Powered Marketing
+								Viola Influencers - Creator Powered Marketing
 							</div>
 						</div>
 					</body>
@@ -207,19 +191,13 @@ Viola Influencers - Creator Powered Marketing
 
 		if (error) {
 			console.error('Resend error:', error)
-			return new Response(
-				JSON.stringify({
+			return jsonResponse(
+				{
 					success: false,
 					message: 'Failed to send email. Please try again later.',
 					error: error.message,
-				}),
-				{
-					status: 500,
-					headers: {
-						'Content-Type': 'application/json',
-						'Access-Control-Allow-Origin': '*',
-					},
-				}
+				},
+				500
 			)
 		}
 
@@ -229,40 +207,39 @@ Viola Influencers - Creator Powered Marketing
 			emailId: data?.id,
 		}
 
-		return new Response(JSON.stringify(response), {
-			status: 200,
-			headers: {
-				'Content-Type': 'application/json',
-				'Access-Control-Allow-Origin': '*',
-			},
-		})
+		return jsonResponse(response)
 	} catch (error) {
 		console.error('Contact form error:', error)
-		return new Response(
-			JSON.stringify({
+		return jsonResponse(
+			{
 				success: false,
 				message: 'An unexpected error occurred. Please try again later.',
 				error: error instanceof Error ? error.message : 'Unknown error',
-			}),
-			{
-				status: 500,
-				headers: {
-					'Content-Type': 'application/json',
-					'Access-Control-Allow-Origin': '*',
-				},
-			}
+			},
+			500
 		)
 	}
 }
 
-// Handle CORS preflight requests
-export const onRequestOptions = async (): Promise<Response> => {
-	return new Response(null, {
-		status: 204,
-		headers: {
-			'Access-Control-Allow-Origin': '*',
-			'Access-Control-Allow-Methods': 'POST, OPTIONS',
-			'Access-Control-Allow-Headers': 'Content-Type',
-		},
-	})
-}
+export default {
+	async fetch(request, env): Promise<Response> {
+		const url = new URL(request.url)
+
+		// Handle CORS preflight
+		if (request.method === 'OPTIONS') {
+			return handleOptions()
+		}
+
+		// API routes
+		if (url.pathname === '/api/contact' && request.method === 'POST') {
+			return handleContact(request, env)
+		}
+
+		// 404 for unmatched API routes
+		if (url.pathname.startsWith('/api/')) {
+			return jsonResponse({ error: 'Not found' }, 404)
+		}
+
+		return new Response(null, { status: 404 })
+	},
+} satisfies ExportedHandler<Env>
