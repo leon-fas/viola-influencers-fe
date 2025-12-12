@@ -1,11 +1,20 @@
 import { useState } from 'react'
-import { Mail, MapPin, Phone, Send } from 'lucide-react'
+import {
+	AlertCircle,
+	CheckCircle,
+	Loader2,
+	Mail,
+	MapPin,
+	Phone,
+	Send,
+} from 'lucide-react'
 import {
 	DecorativeSparkle,
 	DecorativeStar,
 } from '@/components/decorations/DecorativeElements'
 import { Button } from '@/components/ui/button'
 import { SectionBadge } from '@/components/ui/section-badge'
+import type { ContactApiRequest, ContactApiResponse } from '@/types/contact'
 
 const Contact = () => {
 	const [formData, setFormData] = useState({
@@ -14,10 +23,63 @@ const Contact = () => {
 		company: '',
 		message: '',
 	})
+	const [isSubmitting, setIsSubmitting] = useState(false)
+	const [submitStatus, setSubmitStatus] = useState<{
+		type: 'success' | 'error' | null
+		message: string
+	}>({ type: null, message: '' })
 
-	const handleSubmit = (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault()
-		console.log('Form submitted:', formData)
+		setIsSubmitting(true)
+		setSubmitStatus({ type: null, message: '' })
+
+		try {
+			const requestData: ContactApiRequest = {
+				name: formData.name,
+				email: formData.email,
+				company: formData.company,
+				message: formData.message,
+			}
+
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(requestData),
+			})
+
+			const data: ContactApiResponse = await response.json()
+
+			if (data.success) {
+				setSubmitStatus({
+					type: 'success',
+					message:
+						"Thank you! Your message has been sent successfully. We'll get back to you soon!",
+				})
+				// Reset form
+				setFormData({
+					name: '',
+					email: '',
+					company: '',
+					message: '',
+				})
+			} else {
+				setSubmitStatus({
+					type: 'error',
+					message: data.message || 'Failed to send message. Please try again.',
+				})
+			}
+		} catch (error) {
+			console.error('Form submission error:', error)
+			setSubmitStatus({
+				type: 'error',
+				message: 'An unexpected error occurred. Please try again later.',
+			})
+		} finally {
+			setIsSubmitting(false)
+		}
 	}
 
 	return (
@@ -94,6 +156,34 @@ const Contact = () => {
 							Start Your Campaign
 						</h3>
 
+						{/* Success/Error Message */}
+						{submitStatus.type && (
+							<div
+								className={`mb-6 rounded-xl p-4 ${
+									submitStatus.type === 'success'
+										? 'border border-green-200 bg-green-50'
+										: 'border border-red-200 bg-red-50'
+								}`}
+							>
+								<div className="flex items-start gap-3">
+									{submitStatus.type === 'success' ? (
+										<CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" />
+									) : (
+										<AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
+									)}
+									<p
+										className={`text-sm ${
+											submitStatus.type === 'success'
+												? 'text-green-800'
+												: 'text-red-800'
+										}`}
+									>
+										{submitStatus.message}
+									</p>
+								</div>
+							</div>
+						)}
+
 						<form onSubmit={handleSubmit} className="space-y-4">
 							<div>
 								<label className="text-muted-foreground mb-2 block text-sm font-medium">
@@ -158,9 +248,24 @@ const Contact = () => {
 								/>
 							</div>
 
-							<Button type="submit" variant="pop" size="lg" className="w-full">
-								Send Message
-								<Send size={18} />
+							<Button
+								type="submit"
+								variant="pop"
+								size="lg"
+								className="w-full"
+								disabled={isSubmitting}
+							>
+								{isSubmitting ? (
+									<>
+										Sending...
+										<Loader2 size={18} className="animate-spin" />
+									</>
+								) : (
+									<>
+										Send Message
+										<Send size={18} />
+									</>
+								)}
 							</Button>
 						</form>
 					</div>
